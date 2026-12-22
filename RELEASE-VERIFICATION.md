@@ -23,5 +23,7 @@ The Firefox ten-case comparison returned 9/10 exact first strings, 8/10 exact or
 - The packages were packed as local npm tarballs and installed into an isolated consumer. Its TypeScript check and production Vite build passed, using the installed package imports and copied static model/runtime assets.
 - The product-page demo is a static bilingual embed using those installed packages. Both English and Khmer versions passed real-model inference, zero external requests, and warm offline inference in Chrome 159, Firefox 162 and WebKit 27.2, under a static HTTP server without cross-origin isolation headers. The model and runtime notices are retained and the model loads when the visitor requests suggestions.
 - The final dependency audit reported zero known vulnerabilities.
+- The public GitHub release tarballs were installed into a second clean consumer from their download URLs. Both SHA-512 integrity values matched the locally verified tarballs and the production build passed.
+- After the site's deployment succeeded, the published English and Khmer product pages were tested in Chrome 159. Both displayed the same three-source first candidate for `bat` and continued generating `nh yut bontic` while the browser's networking was disabled. Zero unexpected requests were made.
 
 See the JSON-generating comparison scripts under `core/scripts/` for reproduction and the pinned checksums in `model/src/model-provider.ts` for the model integrity checks.

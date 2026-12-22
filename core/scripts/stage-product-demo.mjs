@@ -5,8 +5,8 @@ import { fileURLToPath } from "node:url";
 const work = fileURLToPath(new URL("../../", import.meta.url));
 const source = process.env.SAMDEI_PRODUCT_SOURCE;
 if (!source) throw new Error("Set SAMDEI_PRODUCT_SOURCE to a checkout of the public Samdei Labs website");
-const artifact = join(work, "release-artifacts", "product-site-release-preview");
-const staticDemo = join(work, "release-artifacts", "npm", "site-demo-release");
+const artifact = process.env.SAMDEI_PRODUCT_PREVIEW ?? join(work, "release-artifacts", "product-site-release-preview");
+const staticDemo = process.env.SAMDEI_STATIC_DEMO ?? join(work, "release-artifacts", "npm", "site-demo-release");
 await mkdir(join(artifact, "translit", "km"), { recursive: true });
 await cp(join(source, "assets"), join(artifact, "assets"), { recursive: true });
 await cp(join(source, "translit", "icon.svg"), join(artifact, "translit", "icon.svg"));
@@ -31,6 +31,8 @@ for (const lang of ["en", "km"]) {
   const html = page.replace("default-src 'none';", "default-src 'none'; frame-src 'self';")
     .replace("Python · For developers", "Python · JavaScript / TypeScript · For developers")
     .replace('Python · <span lang="km">សម្រាប់អ្នកអភិវឌ្ឍកម្មវិធី</span>', 'Python · JavaScript / TypeScript · <span lang="km">សម្រាប់អ្នកអភិវឌ្ឍកម្មវិធី</span>')
+    .replace("This site uses no cookies, analytics or third-party scripts, and loads nothing from other sites.", "This site uses no cookies or analytics. The browser demo loads its model and runtime files from this site; it does not send input to a server.")
+    .replace("គេហទំព័រនេះមិនប្រើ cookies ឧបករណ៍វិភាគទិន្នន័យ ឬស្គ្រីបពីភាគីទីបីឡើយ ហើយក៏មិនទាញយកអ្វីពីគេហទំព័រផ្សេងដែរ។", "គេហទំព័រនេះមិនប្រើ cookies ឬឧបករណ៍វិភាគទិន្នន័យឡើយ។ ការសាកល្បងទាញយកឯកសារម៉ូដែលពីគេហទំព័រនេះ ហើយមិនផ្ញើអត្ថបទរបស់អ្នកទៅម៉ាស៊ីនមេឡើយ។")
     .replace("</head>", '<link rel="stylesheet" href="/translit/demo-embed.css">\n</head>')
     .replace('<div class="sections"><section class="sec">', section);
   await writeFile(join(artifact, file), html);

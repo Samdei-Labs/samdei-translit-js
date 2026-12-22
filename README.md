@@ -39,6 +39,8 @@ npm --prefix core run demo:integrated
 
 Open `http://127.0.0.1:4173/` and enable the local neural model. For browser and Python comparisons, see [`core/README.md`](core/README.md), [`core/INTEGRATION.md`](core/INTEGRATION.md), and [`RELEASE-VERIFICATION.md`](RELEASE-VERIFICATION.md).
 
+To reproduce the standalone install and static product demo, run `node core/scripts/package-consumer.mjs` after building. The script packs the two modules, installs them in an isolated application, checks TypeScript and builds the demo. With `SAMDEI_INSTALL_SOURCE=github` or `SAMDEI_INSTALL_SOURCE=registry`, it repeats the installation using published packages and verifies that their SHA-512 integrity matches the locally verified tarballs.
+
 ## Compatibility and licensing
 
 This is the initial JavaScript 0.1.0 release. Browser output is compared against the Python 0.1.5 package. It uses browser word segmentation for the Mini word LM and a conservative Khmer validation implementation. Candidate order and formatting can differ across environments. Always review important names, spellings, and quantities.

@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { chromium, firefox, webkit } from "../../model/node_modules/playwright-core/index.mjs";
 
-const root = fileURLToPath(new URL("../../release-artifacts/product-site-release-preview/", import.meta.url));
+const root = process.env.SAMDEI_PRODUCT_PREVIEW ?? fileURLToPath(new URL("../../release-artifacts/product-site-release-preview/", import.meta.url));
 const port = Number(process.env.SAMDEI_DEMO_PORT ?? 0);
 const mime = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg" };
 const requests = [];
