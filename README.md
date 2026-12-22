@@ -6,6 +6,8 @@ Generate ranked Khmer spellings from Roman-letter input in a browser. The core u
 npm install samdei-translit samdei-translit-model
 ```
 
+The 0.1.0 release also provides installable npm tarballs on [GitHub Releases](https://github.com/Samdei-Labs/samdei-translit-js/releases/tag/v0.1.0).
+
 ```ts
 import { Transliterator } from "samdei-translit";
 import { createModelProvider } from "samdei-translit-model";
