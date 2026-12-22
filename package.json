@@ -1,0 +1,11 @@
+{
+  "name": "samdei-translit-js-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "npm --prefix core run build:integrated",
+    "test": "npm --prefix core test && npm --prefix model test",
+    "test:browser": "npm --prefix core run test:browser",
+    "demo": "npm --prefix core run demo:integrated"
+  }
+}

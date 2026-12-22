@@ -1,0 +1,12 @@
+[
+  { "query": "bat", "mode": "auto" },
+  { "query": "nh yut bontic", "mode": "text" },
+  { "query": "Chan", "mode": "name" },
+  { "query": "Chan Sophea", "mode": "name" },
+  { "query": "kreun", "mode": "auto" },
+  { "query": "chren2", "mode": "text" },
+  { "query": "orkun 😊", "mode": "auto" },
+  { "query": "bat -12.50 riel", "mode": "text" },
+  { "query": "pp tov phsar", "mode": "place" },
+  { "query": "sousdey", "mode": "auto" }
+]

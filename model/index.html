@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samdei Translit browser model probe</title>
+    <style>
+      :root { font: 16px/1.5 system-ui, sans-serif; color-scheme: light dark; }
+      body { max-width: 56rem; margin: 3rem auto; padding: 0 1rem; }
+      h1 { line-height: 1.15; }
+      .row { display: flex; gap: .6rem; margin: 1rem 0; }
+      input { flex: 1; font: inherit; padding: .7rem; }
+      button { font: inherit; padding: .6rem .9rem; }
+      #examples { display: flex; gap: .5rem; flex-wrap: wrap; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: color-mix(in srgb, CanvasText 8%, Canvas); border-radius: .5rem; min-height: 12rem; }
+      small { opacity: .75; }
+    </style>
+  </head>
+  <body data-smoke="pending">
+    <h1>Samdei Mini v4.0 in the browser</h1>
+    <p>The input stays in this browser. ONNX inference runs in a Web Worker through WebAssembly.</p>
+    <div id="examples" aria-label="Examples"></div>
+    <div class="row">
+      <input id="input" value="bat" aria-label="Normalized Roman input" />
+      <button id="run" type="button">Generate</button>
+    </div>
+    <small id="timing"></small>
+    <pre id="output" aria-live="polite">Ready.</pre>
+    <script type="module" src="/src/demo.ts"></script>
+  </body>
+</html>

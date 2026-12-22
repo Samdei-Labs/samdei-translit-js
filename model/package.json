@@ -1,0 +1,41 @@
+{
+  "name": "samdei-translit-model",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Local browser inference for Samdei Translit with Samdei Type Mini v4.0",
+  "homepage": "https://samdei-labs.github.io/translit/",
+  "repository": { "type": "git", "url": "https://github.com/Samdei-Labs/samdei-translit-js.git", "directory": "model" },
+  "bugs": { "url": "https://github.com/Samdei-Labs/samdei-translit-js/issues" },
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "main": "./dist/samdei-translit-model.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/samdei-translit-model.js"
+    }
+  },
+  "files": ["dist", "src/index.ts", "src/model.worker.ts", "src/model-provider.ts", "LICENSE", "NOTICE", "README.md", "COMPARISON.md", "THIRD_PARTY_NOTICES.md"],
+  "scripts": {
+    "prepare:ort": "node scripts/copy-ort-wasm.mjs",
+    "dev": "npm run prepare:ort && vite",
+    "build": "npm run prepare:ort && vite build && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "check": "npm run test && npm run build && npm run test:browser"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  }
+}

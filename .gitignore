@@ -1,0 +1,9 @@
+**/node_modules/
+**/dist/
+**/__pycache__/
+/model/public/ort/*.wasm
+/model/public/ort/*.mjs
+/release-artifacts/
+*.tgz
+*.zip
+.DS_Store

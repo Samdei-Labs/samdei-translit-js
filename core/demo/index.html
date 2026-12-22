@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="data:,">
+    <title>Samdei Translit — local browser prototype</title>
+    <link rel="stylesheet" href="/demo/styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mark" aria-hidden="true">ស</div>
+        <div>
+          <p class="eyebrow">SAMDEI LABS · LOCAL PROTOTYPE</p>
+          <h1>Roman to Khmer candidates</h1>
+          <p>Runs in this browser. This demo does not send text to a server.</p>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="convert-title">
+        <h2 id="convert-title">Try a phrase</h2>
+        <form id="convert-form">
+          <label class="wide">Romanized Khmer
+            <textarea id="input" maxlength="160" rows="3">nh yut bontic 😊</textarea>
+          </label>
+          <label>Mode
+            <select id="mode">
+              <option value="auto">Auto</option>
+              <option value="text">Text</option>
+              <option value="name">Name</option>
+              <option value="place">Place</option>
+            </select>
+          </label>
+          <label>Number of candidates
+            <input id="maximum" type="number" min="1" max="20" value="5">
+          </label>
+          <label class="check"><input id="explain" type="checkbox" checked> Show evidence</label>
+          <div class="check model-choice">
+            <input id="use-model" type="checkbox">
+            <div>
+              <label for="use-model">Use local neural model</label>
+              <a href="https://huggingface.co/samdei/samdei-type-mini/tree/26b97d4d30f8490926726cf1b70e821245a2655e" target="_blank" rel="noopener noreferrer">(Samdei Type Mini v4.0)</a>
+            </div>
+          </div>
+          <button type="submit">Get candidates</button>
+        </form>
+        <p id="error" class="error" role="alert" hidden></p>
+        <div id="status" class="status" aria-live="polite"></div>
+        <ol id="results" class="results"></ol>
+      </section>
+
+      <section class="card" aria-labelledby="dictionary-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="dictionary-title">Personal dictionary</h2>
+            <p>Memory is the default. Choose browser storage only if you want entries to persist on this device.</p>
+          </div>
+          <label>Storage
+            <select id="storage">
+              <option value="memory">This tab only</option>
+              <option value="indexeddb">Save in this browser</option>
+            </select>
+          </label>
+        </div>
+        <form id="dictionary-form" class="dictionary-form">
+          <label>Roman key <input id="roman" maxlength="40" placeholder="pp" required></label>
+          <label>Khmer spelling <input id="khmer" maxlength="80" placeholder="ភ្នំពេញ" required></label>
+          <button type="submit">Add spelling</button>
+        </form>
+        <p id="dictionary-message" class="message" aria-live="polite"></p>
+      </section>
+
+      <footer>Core logic always works offline with dictionary + rules. Mini v4.0 loads from local static files only when enabled.</footer>
+    </main>
+    <script type="module" src="/demo/app.js"></script>
+  </body>
+</html>
